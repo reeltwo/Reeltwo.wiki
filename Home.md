@@ -18,7 +18,7 @@ The Marcduino command handler will automatically find your action block based on
 
 ## Sending CommandEvents
 
-`CommandEvent`s can be sent by calling `CommandEvent::process()`. Multiple commands can be sent by separating the commands using carriage return or line feed. For example:
+`CommandEvents` can be sent by calling `CommandEvent::process()`. Multiple commands can be sent by separating the commands using carriage return or line feed. For example:
 
 ```C++
 CommandEvent::process(F( 
@@ -30,7 +30,7 @@ CommandEvent::process(F(
 
 ## Handling CommandEvents
 
-`CommandEvent`s are handled by subclasses of `CommandEvent`. Currently these classes are all subclasses of `CommandEvent`:
+`CommandEvents` are handled by subclasses of `CommandEvent`. Currently these classes are all subclasses of `CommandEvent`:
 * `FireStrip`
 * `MagicPanel`
 * `BadMotivator`
@@ -46,7 +46,7 @@ CommandEvent::process(F(
 * `ChargeBayIndicator`
 * `Stance`
 
-To handle `CommandEvent`s in your own classes you need to subclass `CommandEvent` and define the function `handleCommand`. Every instance of `CommandEvent` will receive the `CommandEvent` and should check the first two characters in the command string to see if the command is directed at it. 
+To handle `CommandEvents` in your own classes you need to subclass `CommandEvent` and define the function `handleCommand`. Every instance of `CommandEvent` will receive the `CommandEvent` and should check the first two characters in the command string to see if the command is directed at it. 
 
 For example from FireStrip.h (looking for commands starting with "FS")
 ```C++
